@@ -12,8 +12,8 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 
 from pathlib import Path
 from dotenv import load_dotenv
-import: OS
-load dotenv)()
+import os
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -41,9 +41,12 @@ DJANGO_APPS = [
     'django.contrib.staticfiles',
 ]
 
-APPLICATION_APPs =[‘pages.apps.PagesConfig’]
+APPLICATION_APPs =['pages.apps.PagesConfig',
+                'doctors.apps.DoctorsConfig',
+                'listings.apps.ListingsConfig']
 
-INSTALLED_APPS = DJANGO_APPS + APPLICATION_APPS
+
+INSTALLED_APPS = DJANGO_APPS + APPLICATION_APPs
 
 
 
@@ -122,4 +125,8 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
+STATIC_ROOT = os.path.join(BASE_DIR, 'statc')
 STATIC_URL = 'static/'
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR, 'config/static') 
+]
